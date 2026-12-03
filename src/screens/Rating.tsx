@@ -6,7 +6,7 @@ import { SiteHeader } from '../components/SiteHeader'
 import { COURIERS, ORDER, PICKUP_POINTS } from '../data'
 import { useOrder, useStore } from '../store'
 
-const NEXT_TIME = { smart: 'курьера-эксперта', beauty: 'подарочного курьера', both: 'курьера «Эксперт с подарком»' } as const
+const NEXT_TIME = { smart: 'курьера-эксперта', beauty: 'курьера к точному времени', both: 'курьера «Эксперт точно ко времени»' } as const
 
 const LABELS = ['', 'Плохо', 'Так себе', 'Нормально', 'Хорошо', 'Отлично']
 
@@ -34,7 +34,7 @@ export function Rating() {
   const question = o.isPickup
     ? null
     : o.picked === 'beauty'
-      ? 'Понравилась встреча и упаковка?'
+      ? 'Курьер приехал вовремя?'
       : 'Курьер помог с товаром?'
 
   const who = o.isPickup ? (

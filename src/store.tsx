@@ -12,7 +12,7 @@ export interface State {
   scenario: ScenarioId
   /** undefined — курьер ещё не трогали, берём предвыбор сценария */
   sel?: CourierId | ''
-  /** Перешли на ближайший слот, где есть подарочный курьер (сценарий C) */
+  /** Перешли на ближайший слот, где есть курьер к точному времени (сценарий C) */
   moved: boolean
   qty: number[]
   /** Галочки в корзине: в заказ идут только отмеченные */
@@ -207,18 +207,18 @@ export function useOrder() {
 
   const confirm: Record<CourierId, string> = {
     smart: scenario.confirm,
-    beauty: 'Марк привезёт заказ в подарочной упаковке',
-    both: 'Ника поможет с товаром и привезёт его в подарочной упаковке',
+    beauty: 'Марк приедет в выбранные 30 минут',
+    both: 'Ника поможет с товаром и приедет точно ко времени',
   }
   const short: Record<CourierId, string> = {
     smart: scenario.short,
-    beauty: 'Привезёт заказ в подарочной упаковке',
-    both: 'Поможет с товаром и упакует в подарок',
+    beauty: 'Приедет в выбранные 30 минут',
+    both: 'Поможет с товаром и приедет точно ко времени',
   }
   const services: Record<CourierId, string[]> = {
     smart: scenario.services,
     beauty: BEAUTY_SERVICES,
-    both: [...scenario.services.slice(0, 2), 'Подарочная упаковка'],
+    both: [...scenario.services.slice(0, 2), BEAUTY_SERVICES[0]],
   }
 
   return {

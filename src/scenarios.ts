@@ -85,7 +85,7 @@ export const PRESETS: Record<ScreenId, Preset[]> = {
     {
       id: 'C',
       label: 'Нет курьера на слот',
-      description: 'Подарочный курьер занят, предложен ближайший слот',
+      description: 'Курьер к точному времени занят, предложен ближайший слот',
       apply: () => freshState('C'),
       match: (s) => !isPickup(s) && s.scenario === 'C',
     },
@@ -98,7 +98,7 @@ export const PRESETS: Record<ScreenId, Preset[]> = {
     },
     {
       id: 'E',
-      label: 'Подарочная доставка',
+      label: 'Выбрано точное время',
       description: 'Предвыбор снят, одна спокойная подсказка',
       apply: () => freshState('E'),
       match: (s) => !isPickup(s) && s.scenario === 'E',
@@ -122,8 +122,8 @@ export const PRESETS: Record<ScreenId, Preset[]> = {
     },
     {
       id: 'beauty',
-      label: 'Подарочный курьер',
-      description: 'Подарочная упаковка вместо помощи с товаром',
+      label: 'Точно ко времени',
+      description: 'Окно 30 минут вместо помощи с товаром',
       apply: (s) => ({ ...withCourier(s, 'beauty'), otherRecipient: false }),
       match: (s) => !isPickup(s) && pickedCourier(s) === 'beauty' && !s.otherRecipient,
     },
@@ -158,8 +158,8 @@ export const PRESETS: Record<ScreenId, Preset[]> = {
     },
     {
       id: 'beauty',
-      label: 'Подарочный курьер',
-      description: 'Вопрос про встречу и упаковку',
+      label: 'Точно ко времени',
+      description: 'Вопрос «Курьер приехал вовремя?»',
       apply: (s) => ({ ...withCourier(s, 'beauty'), rating: 5, helped: 'yes' }),
       match: (s) => !isPickup(s) && pickedCourier(s) === 'beauty' && s.rating > 3,
     },

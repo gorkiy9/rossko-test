@@ -33,11 +33,11 @@ export interface Scenario {
   confirm: string
   /** Коротко — для карточки курьера на оплате */
   short: string
-  /** Спокойная подсказка при выборе подарочного курьера */
+  /** Спокойная подсказка при выборе доставки к точному времени */
   hint: string
   /** Заметка про прошлый опыт под карточкой эксперта */
   note?: string
-  /** Сценарий C: подарочный курьер свободен только на BEAUTY_NEAREST_SLOT, стартуем с этого слота */
+  /** Сценарий C: курьер к точному времени свободен только на BEAUTY_NEAREST_SLOT, стартуем с этого слота */
   slotOverride?: string
 }
 
@@ -78,7 +78,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
   C: {
     id: 'C',
     label: 'Нет курьера на слот',
-    description: 'Подарочный курьер недоступен, предложен ближайший слот',
+    description: 'Курьер к точному времени недоступен, предложен ближайший слот',
     ...coffee,
     slotOverride: 'сегодня, 19:00–21:00',
   },
@@ -95,7 +95,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
     short: 'Подождёт примерку',
     hint: 'Вернуть неподошедшее можно в пункте выдачи',
   },
-  E: { id: 'E', label: 'Подарочная доставка', description: 'Предвыбор снят, одна спокойная подсказка', ...coffee, def: 'beauty' },
+  E: { id: 'E', label: 'Выбрано точное время', description: 'Предвыбор снят, одна спокойная подсказка', ...coffee, def: 'beauty' },
 }
 
 export const SCENARIO_IDS = Object.keys(SCENARIOS) as ScenarioId[]
@@ -113,11 +113,11 @@ export interface Courier {
 
 export const COURIERS: Record<CourierId, Courier> = {
   smart: { id: 'smart', title: 'Эксперт', name: 'Алексей', rating: '4,9', deliveries: '1 240', fee: 0, prefix: 'Курьер-эксперт' },
-  beauty: { id: 'beauty', title: 'Подарочный', name: 'Марк', rating: '4,8', deliveries: '860', fee: 199, prefix: 'Подарочный курьер' },
-  both: { id: 'both', title: 'Эксперт с подарком', name: 'Ника', rating: '5,0', deliveries: '410', fee: 499, prefix: 'Курьер «Эксперт с подарком»' },
+  beauty: { id: 'beauty', title: 'Точно ко времени', name: 'Марк', rating: '4,8', deliveries: '860', fee: 199, prefix: 'Курьер к точному времени' },
+  both: { id: 'both', title: 'Эксперт точно ко времени', name: 'Ника', rating: '5,0', deliveries: '410', fee: 499, prefix: 'Курьер «Эксперт точно ко времени»' },
 }
 
-export const BEAUTY_SERVICES = ['Приятная встреча у двери', 'Подарочная упаковка', 'Фото на память']
+export const BEAUTY_SERVICES = ['Приедет в выбранные 30 минут', 'Позвонит за 15 минут до приезда', 'Видно на карте, где курьер']
 
 export const BEAUTY_NEAREST_SLOT = { day: 1, slot: 2 }
 

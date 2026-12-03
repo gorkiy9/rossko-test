@@ -10,6 +10,7 @@ import type { AddrMode } from '../components/address'
 import { MobileBar, RadioDot, Rows, Section, Segmented, Thumb, Total } from '../components/shop'
 import {
   BEAUTY_NEAREST_SLOT,
+  BEAUTY_SERVICES,
   CUSTOMER,
   COURIERS,
   DAYS,
@@ -273,7 +274,7 @@ function SlotPicker() {
               onClick={() => set({ slot: i })}
             >
               {slot}
-              {beautyHere && <span className="r-slot__dot" title="Есть все типы курьеров" />}
+              {beautyHere && <span className="r-slot__dot" title="Есть все форматы доставки" />}
             </button>
           )
         })}
@@ -350,12 +351,12 @@ function CourierChoice() {
         </div>
         <div className="r-couriers__col">
           {o.beautyAvailable ? (
-            card('beauty', 'gift', ['Приятная встреча у двери', 'Подарочная упаковка', 'Фото на память'])
+            card('beauty', 'clock', BEAUTY_SERVICES)
           ) : (
             <div className="r-courier is-disabled">
               <span className="r-courier__head">
                 <span className="r-courier__icon">
-                  <Icon name="gift" size={24} />
+                  <Icon name="clock" size={24} />
                 </span>
                 <span className="r-courier__who">
                   <span className="r-courier__title">{COURIERS.beauty.title}</span>

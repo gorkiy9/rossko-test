@@ -12,10 +12,4 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   // @/ — как в компонентах BoardUI
   resolve: { alias: { '@': page('./src') } },
-  // Две страницы: презентация тестового (index) и сам прототип (prototype), который она встраивает
-  build: {
-    rollupOptions: {
-      input: { index: page('./index.html'), prototype: page('./prototype.html') },
-    },
-  },
 })

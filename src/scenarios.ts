@@ -71,7 +71,7 @@ export const PRESETS: Record<ScreenId, Preset[]> = {
     {
       id: 'A',
       label: 'Сложная корзина',
-      description: 'Умный курьер предвыбран, бейдж с причиной',
+      description: 'Эксперт предвыбран, бейдж с причиной',
       apply: () => freshState('A'),
       match: (s) => !isPickup(s) && s.scenario === 'A',
     },
@@ -85,20 +85,20 @@ export const PRESETS: Record<ScreenId, Preset[]> = {
     {
       id: 'C',
       label: 'Нет курьера на слот',
-      description: 'Красивый занят, предложен ближайший слот',
+      description: 'Подарочный курьер занят, предложен ближайший слот',
       apply: () => freshState('C'),
       match: (s) => !isPickup(s) && s.scenario === 'C',
     },
     {
       id: 'D',
       label: 'Повторный заказ',
-      description: 'Под умным курьером — прошлый опыт',
+      description: 'Под карточкой эксперта — прошлый опыт',
       apply: () => freshState('D'),
       match: (s) => !isPickup(s) && s.scenario === 'D',
     },
     {
       id: 'E',
-      label: 'Выбран красивый',
+      label: 'Подарочная доставка',
       description: 'Предвыбор снят, одна спокойная подсказка',
       apply: () => freshState('E'),
       match: (s) => !isPickup(s) && s.scenario === 'E',
@@ -115,14 +115,14 @@ export const PRESETS: Record<ScreenId, Preset[]> = {
   tracking: [
     {
       id: 'courier',
-      label: 'Умный курьер',
+      label: 'Курьер-эксперт',
       description: 'Курьер в пути и что он сделает у двери',
       apply: (s) => ({ ...withCourier(s, 'smart'), otherRecipient: false }),
       match: (s) => !isPickup(s) && pickedCourier(s) !== 'beauty' && !s.otherRecipient,
     },
     {
       id: 'beauty',
-      label: 'Красивый курьер',
+      label: 'Подарочный курьер',
       description: 'Подарочная упаковка вместо помощи с товаром',
       apply: (s) => ({ ...withCourier(s, 'beauty'), otherRecipient: false }),
       match: (s) => !isPickup(s) && pickedCourier(s) === 'beauty' && !s.otherRecipient,
@@ -151,14 +151,14 @@ export const PRESETS: Record<ScreenId, Preset[]> = {
   rating: [
     {
       id: 'courier',
-      label: 'Умный курьер',
+      label: 'Курьер-эксперт',
       description: 'Вопрос «Курьер помог с товаром?»',
       apply: (s) => ({ ...withCourier(s, 'smart'), rating: 5, helped: 'yes' }),
       match: (s) => !isPickup(s) && pickedCourier(s) !== 'beauty' && s.rating > 3,
     },
     {
       id: 'beauty',
-      label: 'Красивый курьер',
+      label: 'Подарочный курьер',
       description: 'Вопрос про встречу и упаковку',
       apply: (s) => ({ ...withCourier(s, 'beauty'), rating: 5, helped: 'yes' }),
       match: (s) => !isPickup(s) && pickedCourier(s) === 'beauty' && s.rating > 3,

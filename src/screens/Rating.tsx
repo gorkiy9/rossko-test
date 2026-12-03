@@ -6,7 +6,7 @@ import { SiteHeader } from '../components/SiteHeader'
 import { COURIERS, ORDER, PICKUP_POINTS } from '../data'
 import { useOrder, useStore } from '../store'
 
-const NEXT_TIME = { smart: 'умного курьера', beauty: 'красивого курьера', both: 'курьера «Красивый и умный»' } as const
+const NEXT_TIME = { smart: 'курьера-эксперта', beauty: 'подарочного курьера', both: 'курьера «Эксперт с подарком»' } as const
 
 const LABELS = ['', 'Плохо', 'Так себе', 'Нормально', 'Хорошо', 'Отлично']
 
@@ -30,7 +30,7 @@ export function Rating() {
   const point = PICKUP_POINTS.find((p) => p.id === state.pickup) ?? PICKUP_POINTS[0]
   const shown = hover || state.rating
 
-  // Вопрос о пользе — главный сигнал для гипотезы про умного курьера
+  // Вопрос о пользе — главный сигнал для гипотезы про курьера-эксперта
   const question = o.isPickup
     ? null
     : o.picked === 'beauty'

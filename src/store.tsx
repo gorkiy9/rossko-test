@@ -12,7 +12,7 @@ export interface State {
   scenario: ScenarioId
   /** undefined — курьер ещё не трогали, берём предвыбор сценария */
   sel?: CourierId | ''
-  /** Перешли на ближайший слот, где есть красивый курьер (сценарий C) */
+  /** Перешли на ближайший слот, где есть подарочный курьер (сценарий C) */
   moved: boolean
   qty: number[]
   /** Галочки в корзине: в заказ идут только отмеченные */
@@ -37,7 +37,7 @@ export interface State {
   review: string
 }
 
-const STORAGE_KEY = 'rossko-checkout-v4'
+const STORAGE_KEY = 'courier-checkout-v5'
 
 function scenarioFromUrl(): ScenarioId | undefined {
   const query = window.location.hash.split('?')[1] ?? window.location.search.slice(1)

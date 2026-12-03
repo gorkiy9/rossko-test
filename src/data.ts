@@ -26,18 +26,18 @@ export interface Scenario {
   items: Item[]
   /** Курьер, выбранный по умолчанию ('' — без предвыбора) */
   def: CourierId | ''
-  /** Причина рекомендации умного курьера ('' — без бейджа) */
+  /** Причина рекомендации курьера-эксперта ('' — без бейджа) */
   reason: string
   services: string[]
-  /** Что сделает умный курьер (для статуса подтверждения) */
+  /** Что сделает курьер-эксперт (для статуса подтверждения) */
   confirm: string
   /** Коротко — для карточки курьера на оплате */
   short: string
-  /** Спокойная подсказка при выборе красивого */
+  /** Спокойная подсказка при выборе подарочного курьера */
   hint: string
-  /** Заметка про прошлый опыт под карточкой умного */
+  /** Заметка про прошлый опыт под карточкой эксперта */
   note?: string
-  /** Сценарий C: красивый свободен только на BEAUTY_NEAREST_SLOT, стартуем с этого слота */
+  /** Сценарий C: подарочный курьер свободен только на BEAUTY_NEAREST_SLOT, стартуем с этого слота */
   slotOverride?: string
 }
 
@@ -59,7 +59,7 @@ const coffee: Omit<Scenario, 'id' | 'label' | 'description'> = {
 }
 
 export const SCENARIOS: Record<ScenarioId, Scenario> = {
-  A: { id: 'A', label: 'Сложная корзина', description: 'Умный предвыбран, бейдж с причиной', ...coffee },
+  A: { id: 'A', label: 'Сложная корзина', description: 'Эксперт предвыбран, бейдж с причиной', ...coffee },
   B: {
     id: 'B',
     label: 'Простая корзина',
@@ -78,14 +78,14 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
   C: {
     id: 'C',
     label: 'Нет курьера на слот',
-    description: 'Красивый недоступен, предложен ближайший слот',
+    description: 'Подарочный курьер недоступен, предложен ближайший слот',
     ...coffee,
     slotOverride: 'сегодня, 19:00–21:00',
   },
   D: {
     id: 'D',
     label: 'Повторный заказ',
-    description: 'Под карточкой — прошлый опыт с умным',
+    description: 'Под карточкой — прошлый опыт с экспертом',
     items: [{ name: 'Кроссовки беговые', price: 6490, oldPrice: 7990, meta: 'Арт. 7781-302 · размер 42', eta: 'Курьером завтра' }],
     def: 'smart',
     reason: 'В заказе обувь — курьер подождёт, пока вы примерите',
@@ -95,7 +95,7 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
     short: 'Подождёт примерку',
     hint: 'Вернуть неподошедшее можно в пункте выдачи',
   },
-  E: { id: 'E', label: 'Выбран красивый', description: 'Предвыбор снят, одна спокойная подсказка', ...coffee, def: 'beauty' },
+  E: { id: 'E', label: 'Подарочная доставка', description: 'Предвыбор снят, одна спокойная подсказка', ...coffee, def: 'beauty' },
 }
 
 export const SCENARIO_IDS = Object.keys(SCENARIOS) as ScenarioId[]
@@ -107,14 +107,14 @@ export interface Courier {
   rating: string
   deliveries: string
   fee: number
-  /** Подпись в платёжном блоке: «Умный курьер Алексей …» */
+  /** Подпись в платёжном блоке: «Курьер-эксперт · …» */
   prefix: string
 }
 
 export const COURIERS: Record<CourierId, Courier> = {
-  smart: { id: 'smart', title: 'Умный', name: 'Алексей', rating: '4,9', deliveries: '1 240', fee: 0, prefix: 'Умный курьер' },
-  beauty: { id: 'beauty', title: 'Красивый', name: 'Марк', rating: '4,8', deliveries: '860', fee: 199, prefix: 'Красивый курьер' },
-  both: { id: 'both', title: 'Красивый и умный', name: 'Ника', rating: '5,0', deliveries: '410', fee: 499, prefix: 'Курьер «Красивый и умный»' },
+  smart: { id: 'smart', title: 'Эксперт', name: 'Алексей', rating: '4,9', deliveries: '1 240', fee: 0, prefix: 'Курьер-эксперт' },
+  beauty: { id: 'beauty', title: 'Подарочный', name: 'Марк', rating: '4,8', deliveries: '860', fee: 199, prefix: 'Подарочный курьер' },
+  both: { id: 'both', title: 'Эксперт с подарком', name: 'Ника', rating: '5,0', deliveries: '410', fee: 499, prefix: 'Курьер «Эксперт с подарком»' },
 }
 
 export const BEAUTY_SERVICES = ['Приятная встреча у двери', 'Подарочная упаковка', 'Фото на память']
@@ -225,7 +225,7 @@ export const SHOP_PHONE = { label: '8 800 301-46-92', href: 'tel:88003014692' }
 export const ORDER = { number: '4821-0937', pickupCode: '4821' }
 
 /** Промокод прототипа */
-export const PROMO = { code: 'ROSSKO', discount: 500 }
+export const PROMO = { code: 'VITRINA', discount: 500 }
 
 export type PayMethodId = (typeof PAY_METHODS)[number]['id']
 

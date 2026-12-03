@@ -12,7 +12,7 @@ export function SiteHeader() {
   return (
     <header className="r-header">
       <div className="r-header__inner">
-        <Link to="/cart" className="r-logo" aria-label="Rossko — на главную">
+        <Link to="/cart" className="r-logo" aria-label="Витрина — на главную">
           <Logo />
         </Link>
         <button type="button" className="r-btn r-btn--soft r-header__catalog">
@@ -58,7 +58,7 @@ export function CheckoutHeader() {
           <Icon name="arrow-left" size={24} />
           <span>В корзину</span>
         </Link>
-        <Link to="/cart" className="r-logo" aria-label="Rossko — на главную">
+        <Link to="/cart" className="r-logo" aria-label="Витрина — на главную">
           <Logo />
         </Link>
         {/* На телефоне вместо логотипа и телефона — название шага, как в макете */}
